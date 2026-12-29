@@ -550,6 +550,8 @@ class Site:
             f'    <div><dt><a href="{self.link("?product=" + k, 1)}">{e(self.products[k]["name"])}</a></dt>'
             f'<dd>{e(self.products[k]["name_full"]) + "<br>" if self.products[k].get("name_full") else ""}{t(self.products[k]["about"])}</dd></div>' for k in used)
         prefix = self.c["number_prefix"]
+        contact = team["contact"]
+        contact = (f'<a href="{e(contact)}">{e(contact.removeprefix("https://"))}</a>' if contact.startswith("https://") else t(contact))
         body = f"""<main id="main" class="plain">
   <h1>About</h1>
   <p>These reports explain the theory and methods actually used in our products. They are written for people who use the products or are considering them, and they assume expert knowledge. Every report is free to read.</p>
@@ -557,7 +559,7 @@ class Site:
 
 <section aria-labelledby="h-team"><h2 id="h-team">Team</h2>
   <p>{t(team['about'])}</p>
-  <p>Contact: {t(team['contact'])}</p></section>
+  <p>Contact: {contact}</p></section>
 
 <section aria-labelledby="h-products"><h2 id="h-products">Products</h2>
   <dl class="meta">

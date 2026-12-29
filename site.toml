@@ -15,7 +15,7 @@ name = "TSA"
 name_full = "Tamarky Space Agency"
 url = "https://github.com/Team-TSA"
 about = "Tamarky Space Agency (TSA) is a rocket research and development organization founded in 2021. It currently focuses on propulsion systems."
-contact = "[TODO: contact]"
+contact = "https://github.com/Team-TSA"   # an https:// address becomes a link
 
 [reports]
 # Terms of use for every report that does not give its own
