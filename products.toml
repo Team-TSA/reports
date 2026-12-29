@@ -1,0 +1,8 @@
+# Products. To add one, copy the [gribs] block and change it.
+# The name in brackets is what a report's "product" refers to (lower-case letters, digits, hyphens).
+
+[gribs]
+name = "GRIBS"
+name_full = "General Rocket Internal Ballistics Solver"
+url = "https://github.com/Team-TSA/GRIBS"
+about = "Software for education and research that calculates the internal ballistics of solid rocket motors. It is currently an alpha version, and the physical validity of its results has not been established."

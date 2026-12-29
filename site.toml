@@ -1,0 +1,22 @@
+# Settings for the whole site. Lines starting with "#" are notes.
+# The site is not published while any [TODO: ...] remains.
+
+name = "Tamarky Space Agency Technical Reports"
+description = "Technical reports by Tamarky Space Agency (TSA), free to read."
+
+# Address of the site. GitHub fills this in by itself when publishing.
+url = "https://team-tsa.github.io/reports/"
+
+# First part of every report number. Do not change it after publishing.
+number_prefix = "TSA-TR-"
+
+[team]
+name = "TSA"
+name_full = "Tamarky Space Agency"
+url = "https://github.com/Team-TSA"
+about = "Tamarky Space Agency (TSA) is a rocket research and development organization founded in 2021. It currently focuses on propulsion systems."
+contact = "[TODO: contact]"
+
+[reports]
+# Terms of use for every report that does not give its own
+license = "[TODO: terms of use]"

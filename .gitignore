@@ -1,0 +1,6 @@
+_site/
+__pycache__/
+*.tex
+*.aux
+*.log
+.DS_Store

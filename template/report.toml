@@ -1,0 +1,33 @@
+# One report. Put this file and its PDF in reports/TSA-TR-number/ to add the report to the site.
+# Lines starting with "#" are notes. Text goes between " ".
+
+# true publishes the report. While false, it does not appear on the site.
+publish = false
+
+title = "[TODO: title in English]"
+title_original = ""      # title in the report's own language, or leave empty
+
+# Abstract in English, between the two """ lines. A blank line starts a new paragraph.
+abstract = """
+[TODO: abstract in English]
+"""
+
+language = "ja"          # language of the report itself: ja (Japanese) or en (English)
+product = "gribs"        # a name from products.toml
+label = ""               # another number the report is known by, or leave empty
+keywords = ["[TODO: keywords in English]"]   # for example ["keyword 1", "keyword 2"]
+license = ""             # only if the terms differ from the ones in site.toml
+doi = ""                 # only if the report has a DOI, for example "10.5281/zenodo.0000000"
+withdrawn = ""           # the reason, if the report is withdrawn: its page stays, the PDF goes
+
+# Author. For another author, copy these three lines below.
+[[authors]]
+name = "Hikaru Kurokawa"
+affiliation = "Tamarky Space Agency"
+
+# Version. For a revision, copy these five lines below. Do not delete earlier versions.
+[[versions]]
+version = 1
+date = "[TODO: publication date]"   # for example "2027-01-15"
+file = "v1.pdf"          # the PDF in the same folder; "" shows "not available yet"
+note = "First version"
