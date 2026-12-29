@@ -4,15 +4,15 @@ The source of the site that publishes technical reports by Tamarky Space Agency 
 
 ## Adding a report
 
-1. Copy `template/report.toml`, fill it in and set `publish = true`.
-2. Put it in a folder named with the next number (for example `TSA-TR-004`), together with the PDF (`v1.pdf`).
-3. Upload that folder to `reports`. The site updates by itself.
+Everything can be done in the browser, on GitHub.
+
+1. In `reports`, create `TSA-TR-004/report.toml` (use the next number). Copy the text from an earlier report's `report.toml`, change it, and set `publish = false`.
+2. Upload the PDF to the same folder as `v1.pdf`.
+3. Check that the run on the Actions page passed, then set `publish = true`. The site updates by itself.
+
+A blank record is in `template/report.toml`.
 
 No page has to be edited. If a record has a mistake, publishing stops, the site stays as it was, and the Actions page shows the reason.
-
-## Trial entry
-
-`TSA-TR-000` is a trial entry for checking the pages, not a real report. Delete its folder before making this repository public.
 
 ## Rules
 

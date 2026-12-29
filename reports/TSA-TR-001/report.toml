@@ -1,35 +1,33 @@
-# TRIAL ENTRY, not a real report. Delete this folder before the site is made public.
-#
 # One report. Put this file and its PDF in reports/TSA-TR-number/ to add the report to the site.
 # Lines starting with "#" are notes. Text goes between " ".
 
 # true publishes the report. While false, it does not appear on the site.
 publish = false
 
-title = "Trial report for checking the pages (not a real report)"
-title_original = ""      # title in the report's own language, or leave empty
+title = "Elementary Internal Ballistics: Limits of Conventional End-Burning Grains"
+title_original = "初等内部弾道学（Internal Ballistics） ―従来型 端面燃焼グレインの限界―"      # title in the report's own language, or leave empty
 
 # Abstract in English, between the two """ lines. A blank line starts a new paragraph.
 abstract = """
-This is a trial entry. It exists only to check how the list, the report page, the search and the downloads work. It describes no real report, and it will be removed before the site is made public.
+The first report in a series explaining the basic theory of internal ballistics and the physical theory implemented in GRIBS.
 """
 
 language = "ja"          # language of the report itself: ja (Japanese) or en (English)
 product = "gribs"        # a name from products.toml
 label = ""               # another number the report is known by, or leave empty
-keywords = ["trial"]
+keywords = ["rocket", "combustion", "internal ballistics", "propulsion engineering", "solid rocket motor", "solid propellant", "propellant grain", "end-burning grain", "GRIBS"]
 license = ""             # only if the terms differ from the ones in site.toml
 doi = ""                 # only if the report has a DOI, for example "10.5281/zenodo.0000000"
 withdrawn = ""           # the reason, if the report is withdrawn: its page stays, the PDF goes
 
 # Author. For another author, copy these three lines below.
 [[authors]]
-name = "Trial Author"
+name = "Hikaru Kurokawa"
 affiliation = "Tamarky Space Agency"
 
 # Version. For a revision, copy these five lines below. Do not delete earlier versions.
 [[versions]]
 version = 1
-date = "2026-12-29"
+date = "2026-08-23"
 file = "v1.pdf"          # the PDF in the same folder; "" shows "not available yet"
-note = "Trial file"
+note = "First version"

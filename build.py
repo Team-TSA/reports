@@ -64,7 +64,7 @@ def read_report(folder, site, products, problems, preview):
     if r is None:
         return None
 
-    found = Problems()
+    found, notes = Problems(), []
     if not isinstance(r.get("publish"), bool):
         found.add(where, "publish は true か false にしてください")
     for key in sorted(set(r) - FIELDS):
@@ -126,18 +126,23 @@ def read_report(folder, site, products, problems, preview):
         elif file not in os.listdir(folder):
             if r.get("publish") and not r["withdrawn"]:
                 found.add(name, f"{file} が見つかりません。大文字と小文字も合わせてください")
+            elif not r["withdrawn"]:
+                notes.append(f"{where}：{file} はまだありません")
         elif (folder / file).read_bytes()[:5] != b"%PDF-":
             found.add(name, f"{file} はPDFではないようです")
         else:
             v["source"] = folder / file
     listed = {str(v.get("file")) for v in versions} | {"report.toml", ".DS_Store"}
     for extra in sorted(set(os.listdir(folder)) - listed):
+        if extra.endswith(".pdf"):  # uploaded before its record is updated: not on the site yet
+            notes.append(f"{where}：{extra} は記録にないので、サイトには載りません。載せるには versions に書いてください")
+            continue
         found.add(where, f"記録にないファイル「{extra}」があります。消すか、versions に書いてください")
     if r.get("publish") and has_todo({k: v for k, v in r.items() if k != "versions"} | {"d": [v["date"] + v["note"] for v in versions]}):
         found.add(where, "[TODO: …] が残ったまま publish = true になっています")
 
     problems.extend(found)
-    r["number"] = folder.name
+    r["number"], r["notes"] = folder.name, notes
     r["license"] = r["license"] or site["reports"]["license"]
     r["draft"] = not r.get("publish")
     r["first"], r["latest"] = versions[0], versions[-1]
@@ -698,6 +703,7 @@ def main():
         lines += ["## サイトを作りました", "", f"- 載せた報告書：{len(shown)}件",
                   f"- 下書き：{'、'.join(drafts) if drafts else 'なし'}",
                   f"- 次の報告書番号：{config['number_prefix']}{following:03d}"]
+        lines += [f"- 確認：{n}" for r in reports for n in r["notes"]]
     text = "\n".join(lines)
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
