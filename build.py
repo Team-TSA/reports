@@ -143,6 +143,7 @@ def read_report(folder, site, products, problems, preview):
 
     problems.extend(found)
     r["number"], r["notes"] = folder.name, notes
+    r["license_url"] = "" if r["license"] else site["reports"].get("license_url", "")
     r["license"] = r["license"] or site["reports"]["license"]
     r["draft"] = not r.get("publish")
     r["first"], r["latest"] = versions[0], versions[-1]
@@ -160,6 +161,10 @@ def e(value):
 def t(value):
     """For body text. Marks items that still need to be written."""
     return TODO.sub(lambda m: f'<span class="todo">{m[0]}</span>', e(value))
+
+
+def linked(text, url):
+    return f'<a href="{e(url)}" rel="license">{t(text)}</a>' if url else t(text)
 
 
 def day(value):
@@ -437,7 +442,7 @@ class Site:
         rows.append(("Language", LANGUAGES.get(r["language"], "")))
         if r["doi"]:
             rows.append(("DOI", f'<a href="https://doi.org/{e(r["doi"])}">{e(r["doi"])}</a>'))
-        rows.append(("Terms of use", t(r["license"])))
+        rows.append(("Terms of use", linked(r["license"], r["license_url"])))
         meta = "\n".join(f"    <div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
 
         history = []
@@ -528,7 +533,7 @@ class Site:
               "abstract": flow(r["abstract"]), "inLanguage": r["language"],
               "author": [{"@type": "Person", "name": a["name"]} for a in r["authors"]],
               "publisher": self.org, "datePublished": r["first"]["date"], "dateModified": r["latest"]["date"],
-              "version": str(r["latest"]["version"]), "keywords": r["keywords"], "license": r["license"],
+              "version": str(r["latest"]["version"]), "keywords": r["keywords"], "license": r["license_url"] or r["license"],
               "isAccessibleForFree": True,
               "about": {"@type": "Thing", "name": product["name"], "url": product["url"]}}
         if r["title_original"] or r["label"]:
@@ -571,8 +576,8 @@ class Site:
   <p>A revised report keeps its number and gets a new version. Earlier versions stay available. If a report is withdrawn, its page stays and gives the reason.</p></section>
 
 <section aria-labelledby="h-license"><h2 id="h-license">Terms of use</h2>
-  <p>{t(self.c['reports']['license'])}</p>
-  <p>If a report's own page gives different terms, those apply.</p></section>
+  <p>Reports: {linked(self.c['reports']['license'], self.c['reports'].get('license_url', ''))}. If a report's own page gives different terms, those apply.</p>
+  <p>{t(self.c['reports'].get('license_scope', ''))}</p></section>
 
 <section aria-labelledby="h-data"><h2 id="h-data">Data</h2>
   <p>Details of every report are available as <a href="{self.link('reports.json', 1)}">JSON</a>, and new reports as an <a href="{self.link('feed.xml', 1)}">Atom feed</a>.</p>

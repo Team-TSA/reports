@@ -19,4 +19,6 @@ contact = "https://github.com/Team-TSA"   # an https:// address becomes a link
 
 [reports]
 # Terms of use for every report that does not give its own
-license = "[TODO: terms of use]"
+license = "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+license_url = "https://creativecommons.org/licenses/by/4.0/"
+license_scope = "These terms cover the reports only. They do not cover the TSA name and logo, or the design and code of this site."
