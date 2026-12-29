@@ -2,7 +2,7 @@
 # Lines starting with "#" are notes. Text goes between " ".
 
 # true publishes the report. While false, it does not appear on the site.
-publish = false
+publish = true
 
 title = "Elementary Internal Ballistics: Advanced Physical Models in GRIBS v0.7.0-alpha"
 title_original = "初等内部弾道学（Internal Ballistics） ― GRIBS v0.7.0-alpha における発展的物理モデル ―"      # title in the report's own language, or leave empty
